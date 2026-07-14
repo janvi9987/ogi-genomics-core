@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OGI Genomics Core &mdash; Mass Eye and Ear</title>
+<meta name="description" content="Order sequencing, extraction, and genomics services from the Ocular Genomics Institute Genomics Core at Massachusetts Eye and Ear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --ink:#0F1E2E;
+  --ink-2:#142735;
+  --paper:#F2F4EF;
+  --paper-2:#E7EAE2;
+  --line:#D6DACF;
+  --text:#142027;
+  --text-soft:#4B5860;
+  --amber:#C97C3D;
+  --amber-dark:#A9622C;
+  --teal:#2F7C74;
+  --teal-dark:#215A54;
+  --rose:#B8546B;
+  --white:#FFFFFF;
+  --radius-s:2px;
+  --radius-m:4px;
+  --shadow-1:0 1px 2px rgba(15,30,46,.08);
+  --shadow-2:0 8px 28px rgba(15,30,46,.16);
+  --maxw:1180px;
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'IBM Plex Sans', -apple-system, Segoe UI, Arial, sans-serif;
+  --mono:'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+@media (max-width:640px){.wrap{padding:0 18px;}}
+
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;color:var(--ink);letter-spacing:-0.01em;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--teal-dark);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber);display:inline-block;}
+p{color:var(--text-soft);}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-weight:600;font-size:14px;
+  padding:12px 20px;border-radius:var(--radius-s);
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--amber);color:var(--white);}
+.btn-primary:hover{background:var(--amber-dark);}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--white);}
+.btn-ghost-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.4);}
+.btn-ghost-light:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+.btn-sm{padding:8px 12px;font-size:13px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ============================= HEADER ============================= */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:var(--ink);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+.brand{display:flex;align-items:center;gap:12px;color:var(--white);}
+.brand .mark{width:34px;height:34px;flex:none;}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.01em;}
+.brand-text span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#9FB2AE;text-transform:uppercase;}
+
+nav.primary{display:flex;align-items:center;gap:2px;}
+nav.primary a{
+  padding:10px 14px;font-size:14px;font-weight:500;color:#C9D2D6;
+  border-radius:var(--radius-s);
+}
+nav.primary a:hover{color:var(--white);}
+nav.primary a.active{color:var(--white);}
+nav.primary a.active span{border-bottom:2px solid var(--amber);padding-bottom:3px;}
+
+.header-actions{display:flex;align-items:center;gap:10px;}
+.cart-btn{
+  position:relative;display:flex;align-items:center;gap:8px;
+  background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;
+  padding:9px 14px;border-radius:var(--radius-s);cursor:pointer;font-size:13px;font-weight:600;
+}
+.cart-btn:hover{border-color:#fff;}
+.cart-count{
+  background:var(--amber);color:#fff;border-radius:50%;
+  min-width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);
+}
+.menu-toggle{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:6px;}
+
+@media (max-width:900px){
+  nav.primary{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:8px 0 16px;border-bottom:1px solid rgba(255,255,255,.1);}
+  nav.primary.open{display:flex;}
+  nav.primary a{padding:12px 28px;}
+  .menu-toggle{display:block;}
+}
+
+/* ============================= VIEWS ============================= */
+.view{display:none;}
+.view.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---- HERO ---- */
+.hero{
+  background:radial-gradient(ellipse at 78% 20%, #1B3549 0%, var(--ink) 55%);
+  color:#fff;padding:76px 0 64px;position:relative;overflow:hidden;
+}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+@media (max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,54px);line-height:1.06;font-weight:600;}
+.hero h1 em{font-style:italic;color:var(--amber);font-weight:500;}
+.hero p.lead{color:#B9C6CB;font-size:17px;max-width:46ch;margin-top:18px;}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.hero-figure{display:flex;align-items:center;justify-content:center;}
+.iris-trace{width:100%;max-width:400px;}
+
+.stat-strip{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:28px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+@media (max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+.stat b{font-family:var(--serif);font-size:26px;color:var(--white);display:block;}
+.stat span{font-family:var(--mono);font-size:11px;color:#9FB2AE;text-transform:uppercase;letter-spacing:.08em;}
+
+/* ---- SECTION GENERIC ---- */
+.section{padding:72px 0;}
+.section-head{max-width:640px;margin-bottom:40px;}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);margin-top:12px;}
+.section-head p{margin-top:14px;font-size:16px;}
+.section.alt{background:var(--paper-2);}
+.divider-trace{height:14px;opacity:.55;margin:0 auto;display:block;max-width:var(--maxw);width:100%;}
+
+/* ---- SERVICE HIGHLIGHT CARDS (home) ---- */
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+@media (max-width:900px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.card-grid{grid-template-columns:1fr;}}
+.hl-card{background:var(--paper);padding:28px 24px;transition:background .2s;}
+.hl-card:hover{background:var(--white);}
+.hl-card .num{font-family:var(--mono);font-size:12px;color:var(--amber-dark);}
+.hl-card h3{font-size:18px;margin-top:14px;}
+.hl-card p{font-size:14px;margin-top:8px;}
+
+/* ---- MISSION / ABOUT BLOCKS ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+@media (max-width:800px){.split{grid-template-columns:1fr;}}
+.quote-block{
+  background:var(--ink);color:#fff;padding:34px 30px;border-radius:var(--radius-m);
+  position:relative;
+}
+.quote-block .eyebrow{color:#9FB2AE;}
+.quote-block .eyebrow::before{background:var(--amber);}
+.quote-block p{color:#D7DFE0;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin-top:14px;}
+.copy-btn{
+  margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:8px 14px;border-radius:var(--radius-s);font-size:12px;cursor:pointer;font-family:var(--mono);
+}
+.copy-btn:hover{background:rgba(255,255,255,.16);}
+
+.timeline{border-left:1px solid var(--line);padding-left:24px;margin-top:8px;}
+.timeline .t-item{margin-bottom:22px;}
+.timeline .t-item b{font-family:var(--mono);color:var(--teal-dark);font-size:13px;}
+.timeline .t-item p{margin-top:4px;font-size:14.5px;}
+
+/* ---- TEAM ---- */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+@media (max-width:700px){.team-grid{grid-template-columns:1fr;}}
+.team-card{background:var(--white);border:1px solid var(--line);padding:28px;border-radius:var(--radius-m);}
+.team-card .avatar{
+  width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;margin-bottom:16px;
+}
+.team-card h3{font-size:19px;}
+.team-card .role{font-family:var(--mono);font-size:12px;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;display:block;}
+.team-card p{font-size:14px;margin-top:12px;}
+
+/* ---- SERVICES / CATALOG ---- */
+.catalog-toolbar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line);
+}
+.tier-note{font-family:var(--mono);font-size:12px;color:var(--text-soft);}
+.tier-note b{color:var(--teal-dark);}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;}
+.cat-tab{
+  background:var(--white);border:1px solid var(--line);color:var(--text-soft);
+  padding:9px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;
+}
+.cat-tab.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.cat-tab:hover:not(.active){border-color:var(--teal);color:var(--teal-dark);}
+
+.services-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;}
+@media (max-width:960px){.services-grid{grid-template-columns:1fr;}}
+.services-side{display:flex;flex-direction:column;gap:20px;position:sticky;top:96px;}
+@media (max-width:960px){.services-side{position:static;}}
+.side-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:22px;}
+.side-panel h3{font-size:15.5px;}
+.side-panel-hint{font-size:12.5px;color:var(--text-soft);margin-top:6px;margin-bottom:16px;}
+.side-panel.accent{background:var(--ink);border-color:var(--ink);}
+.side-panel.accent h3{color:#fff;}
+
+.tier-panel{display:flex;flex-direction:column;gap:8px;}
+.tier-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.tier-opt input{margin:0;accent-color:var(--teal);}
+.tier-opt-name{font-size:13.5px;font-weight:600;color:var(--ink);margin-right:auto;margin-left:10px;}
+.tier-opt-code{font-family:var(--mono);font-size:10.5px;color:var(--text-soft);letter-spacing:.04em;}
+.tier-opt:hover{border-color:var(--teal);}
+.tier-opt.active{border-color:var(--teal);background:#EEF5F3;}
+.tier-opt.active .tier-opt-code{color:var(--teal-dark);}
+
+#sideCartBody .drawer-empty{padding:24px 6px;font-size:13px;}
+#sideCartBody .cart-line{padding:10px 0;}
+#sideCartBody .name{font-size:13px;}
+
+.cat-block{margin-bottom:52px;}
+.cat-block h3{font-size:21px;margin-bottom:4px;}
+.cat-block .cat-desc{font-size:14px;color:var(--text-soft);margin-bottom:18px;}
+
+table.svc{width:100%;border-collapse:collapse;background:var(--white);}
+table.svc thead th{
+  text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--text-soft);border-bottom:1px solid var(--line);padding:10px 14px;font-weight:500;
+}
+table.svc td{padding:14px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px;}
+table.svc tr:last-child td{border-bottom:none;}
+table.svc .item-name{font-weight:600;color:var(--ink);}
+table.svc .item-desc{color:var(--text-soft);font-size:12.5px;margin-top:3px;}
+table.svc .price{font-family:var(--mono);font-weight:600;color:var(--ink);white-space:nowrap;}
+table.svc .unit{font-family:var(--mono);font-size:12px;color:var(--text-soft);white-space:nowrap;}
+.qty-add{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
+.qty-stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius-s);}
+.qty-stepper button{background:none;border:none;width:28px;height:30px;cursor:pointer;font-size:15px;color:var(--ink);}
+.qty-stepper button:hover{background:var(--paper-2);}
+.qty-stepper input{width:32px;border:none;text-align:center;font-family:var(--mono);font-size:13px;background:none;}
+.add-btn{background:var(--teal);color:#fff;border:none;padding:8px 14px;border-radius:var(--radius-s);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.add-btn:hover{background:var(--teal-dark);}
+.add-btn.added{background:var(--amber);}
+@media (max-width:800px){
+  table.svc thead{display:none;}
+  table.svc tr{display:grid;grid-template-columns:1fr;gap:8px;padding:16px 14px;border-bottom:1px solid var(--line);}
+  table.svc td{padding:0;border:none;}
+  .qty-add{justify-content:flex-start;}
+}
+
+/* ---- CART DRAWER ---- */
+.overlay{position:fixed;inset:0;background:rgba(15,30,46,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:auto;}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;background:var(--white);
+  z-index:90;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-2);
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line);}
+.drawer-head h3{font-size:19px;}
+.drawer-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-soft);line-height:1;}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 24px;}
+.drawer-empty{text-align:center;padding:60px 20px;color:var(--text-soft);font-size:14px;}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);}
+.cart-line .name{font-weight:600;font-size:14px;color:var(--ink);}
+.cart-line .meta{font-family:var(--mono);font-size:11.5px;color:var(--text-soft);margin-top:4px;}
+.cart-line .right{text-align:right;flex:none;}
+.cart-line .lineprice{font-family:var(--mono);font-size:13.5px;font-weight:600;}
+.remove-link{font-size:11.5px;color:var(--rose);background:none;border:none;cursor:pointer;margin-top:6px;font-family:var(--mono);}
+.drawer-foot{padding:20px 24px;border-top:1px solid var(--line);}
+.drawer-total{display:flex;justify-content:space-between;font-family:var(--mono);font-size:15px;margin-bottom:16px;}
+.drawer-total b{font-size:19px;}
+
+/* ---- ORDER PAGE ---- */
+.order-grid{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start;}
+@media (max-width:900px){.order-grid{grid-template-columns:1fr;}}
+.order-summary{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;position:sticky;top:96px;}
+.order-summary h3{font-size:17px;margin-bottom:14px;}
+.order-empty-note{font-size:13.5px;color:var(--text-soft);background:var(--paper-2);padding:14px;border-radius:var(--radius-s);}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.field .hint{font-size:12px;color:var(--text-soft);font-weight:400;margin-top:4px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-s);
+  font-family:var(--sans);font-size:14px;background:var(--white);color:var(--text);
+}
+.field textarea{resize:vertical;min-height:90px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+form.order-form{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;}
+.order-actions{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+.form-msg{margin-top:14px;font-size:13.5px;padding:12px 14px;border-radius:var(--radius-s);display:none;}
+.form-msg.show{display:block;}
+.form-msg.ok{background:#E4F0EC;color:var(--teal-dark);}
+
+/* ---- CONTACT ---- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+@media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+.contact-card{background:var(--ink);color:#fff;padding:34px;border-radius:var(--radius-m);}
+.contact-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.contact-row:last-child{border-bottom:none;}
+.contact-row .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#9FB2AE;width:90px;flex:none;}
+.contact-row .val{font-size:14.5px;color:#EAEFEC;}
+.contact-row a{color:#EAEFEC;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);}
+
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table td{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.hours-table td:first-child{font-weight:600;color:var(--ink);}
+.hours-table td:last-child{font-family:var(--mono);text-align:right;color:var(--text-soft);}
+
+/* ---- TOAST ---- */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:var(--radius-s);
+  font-size:13.5px;box-shadow:var(--shadow-2);z-index:120;opacity:0;pointer-events:none;transition:all .25s ease;
+  display:flex;align-items:center;gap:10px;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--ink);color:#B9C6CB;padding:56px 0 28px;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;}
+@media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+.footer-grid h4{color:#fff;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;font-weight:500;}
+.footer-grid ul{list-style:none;padding:0;margin:0;}
+.footer-grid li{margin-bottom:10px;font-size:13.5px;}
+.footer-grid a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;font-size:12px;color:#7E8E92;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+/* ---- utility ---- */
+.mt-8{margin-top:8px;}
+.small-print{font-size:12px;color:var(--text-soft);}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--paper-2);color:var(--teal-dark);padding:3px 9px;border-radius:12px;}
+</style>
+</head>
+<body>
+
+<!-- ============================= HEADER ============================= -->
+<header class="site">
+  <div class="wrap header-inner">
+    <a href="#home" class="brand" onclick="closeMenu()">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="#C97C3D" stroke-width="1.4"/>
+        <path d="M4 20c4-8 12-13 16-13s12 5 16 13c-4 8-12 13-16 13S8 28 4 20z" stroke="#2F7C74" stroke-width="1.4" fill="none"/>
+        <circle cx="20" cy="20" r="5.5" fill="#F2F4EF"/>
+        <circle cx="20" cy="20" r="2.2" fill="#0F1E2E"/>
+      </svg>
+      <span class="brand-text"><b>OGI Genomics Core</b><span>Mass Eye and Ear</span></span>
+    </a>
+
+    <nav class="primary" id="primaryNav">
+      <a href="#home" data-route="home"><span>Home</span></a>
+      <a href="#services" data-route="services"><span>Services</span></a>
+      <a href="#about" data-route="about"><span>About</span></a>
+      <a href="#team" data-route="team"><span>Team</span></a>
+      <a href="#order" data-route="order"><span>Order</span></a>
+      <a href="#contact" data-route="contact"><span>Contact</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()" aria-label="Open order cart">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= HOME ============================= -->
+<main>
+<section class="view" id="view-home">
+
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow" style="color:#9FB2AE;">Ocular Genomics Institute &middot; Est. 2013</div>
+        <h1>Precision genomics,<br><em>seen through</em> to the last base.</h1>
+        <p class="lead">The OGI Genomics Core provides extraction, Sanger, and next-generation sequencing services to Mass Eye and Ear investigators and the wider research community &mdash; from experimental design through data delivery, in a CLIA-certified environment.</p>
+        <div class="hero-cta">
+          <a href="#services" class="btn btn-primary">Browse services &amp; pricing</a>
+          <a href="#order" class="btn btn-ghost-light">Start an order</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <svg class="iris-trace" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" id="irisSvg" aria-hidden="true"></svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip">
+        <div class="stat"><b>2013</b><span>Core established</span></div>
+        <div class="stat"><b>P30&nbsp;EY014104</b><span>NEI core grant</span></div>
+        <div class="stat"><b>CLIA</b><span>Certified environment</span></div>
+        <div class="stat"><b>5</b><span>Service categories</span></div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="divider-trace" viewBox="0 0 1180 14" preserveAspectRatio="none"><path d="M0 7 Q 20 2 40 7 T 80 7 T 120 7 T 160 7 T 200 7 T 240 7 T 280 7 T 320 7 T 360 7 T 400 7 T 440 7 T 480 7 T 520 7 T 560 7 T 600 7 T 640 7 T 680 7 T 720 7 T 760 7 T 800 7 T 840 7 T 880 7 T 920 7 T 960 7 T 1000 7 T 1040 7 T 1080 7 T 1120 7 T 1160 7 T 1180 7" stroke="#C97C3D" stroke-width="1"/></svg>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we offer</div>
+        <h2>Four labs' worth of capability, one accession number.</h2>
+        <p>Every sample is barcoded and tracked through our LIMS from intake to data delivery. Choose a category below to see turnaround-ready services and current pricing.</p>
+      </div>
+      <div class="card-grid" id="homeCards"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Our mission</div>
+        <h2 style="margin-top:12px;font-size:28px;">Built around the researcher, not the instrument.</h2>
+        <p style="margin-top:16px;font-size:15px;">Our team is committed to delivering high-quality genomic services that address the evolving needs of the scientific community. We engage directly with researchers to understand their unique requirements and provide tailored solutions from project planning to final analysis &mdash; in collaboration with the MEE Bioinformatics Core, all in a CLIA-certified environment.</p>
+        <a href="#about" class="btn btn-outline" style="margin-top:20px;">Read our full history</a>
+      </div>
+      <div class="quote-block">
+        <div class="eyebrow">For your methods section</div>
+        <p id="ackText">Sequencing and analysis were provided by the Ocular Genomics Institute (OGI) Genomics Core and was funded by the NIH National Eye Institute Core Grant P30EY014104.</p>
+        <button class="copy-btn" onclick="copyAck()">Copy acknowledgement text</button>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section class="view" id="view-services">
+  <div class="section" style="padding-top:48px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Research services</div>
+        <h2>Catalog &amp; pricing</h2>
+        <p>Prices shown update automatically based on the affiliation you select in the panel. Add items to your cart, then submit a quote request.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="services-main">
+          <div class="catalog-toolbar">
+            <div class="tier-note">Showing prices for <b id="tierLabelText">MGB</b></div>
+            <div class="badge" id="itemCountBadge">28 services</div>
+          </div>
+
+          <div class="cat-tabs" id="catTabs"></div>
+          <div id="catalogRoot"></div>
+        </div>
+
+        <aside class="services-side">
+          <div class="side-panel">
+            <h3>Pricing &amp; affiliation</h3>
+            <p class="side-panel-hint">Select where you're ordering from &mdash; every price in the catalog and your cart updates instantly.</p>
+            <div class="tier-panel" id="tierPanel">
+              <label class="tier-opt active" data-tier="mgb">
+                <input type="radio" name="tierOpt" value="mgb" checked>
+                <span class="tier-opt-name">Mass General Brigham</span>
+                <span class="tier-opt-code">MGB</span>
+              </label>
+              <label class="tier-opt" data-tier="nonmgb">
+                <input type="radio" name="tierOpt" value="nonmgb">
+                <span class="tier-opt-name">Non-MGB Academic</span>
+                <span class="tier-opt-code">ACADEMIC</span>
+              </label>
+              <label class="tier-opt" data-tier="industry">
+                <input type="radio" name="tierOpt" value="industry">
+                <span class="tier-opt-name">Industry / Commercial</span>
+                <span class="tier-opt-code">INDUSTRY</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="side-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>Your cart</h3>
+              <span class="badge" id="sideCartCount">0 items</span>
+            </div>
+            <div id="sideCartBody"></div>
+            <div class="drawer-total" style="margin-top:14px;"><span>Estimated total</span><b id="sideCartTotal">$0.00</b></div>
+            <a href="#order" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;">Review &amp; submit order</a>
+          </div>
+
+          <div class="side-panel">
+            <h3>Instrument accession</h3>
+            <p style="font-size:13.5px;color:var(--text-soft);">Trained investigators may run select instruments themselves, or request full-service processing by Core staff. All samples are accessioned with a unique barcode and tracked through our LIMS. Scheduling is handled through the MGB core website.</p>
+          </div>
+
+          <div class="side-panel accent">
+            <h3>Have a project in mind?</h3>
+            <p style="font-size:13.5px;color:#D7DFE0;">Reach out before ordering if your project needs custom design or a service not listed in this catalog.</p>
+            <a href="#contact" class="btn btn-ghost-light" style="margin-top:12px;width:100%;justify-content:center;">Contact the Core</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ABOUT ============================= -->
+<section class="view" id="view-about">
+  <div class="section" style="padding-top:48px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">About the core</div>
+        <h2>From a single microscope room to a full genomics pipeline.</h2>
+      </div>
+
+      <div class="split">
+        <div>
+          <p style="font-size:15.5px;">The OGI Genomics Core facility was established in April 2013 by the Massachusetts Eye and Ear Department of Ophthalmology, with support from an NEI P30 grant (EY014104), with the goal of offering advanced genomics analysis methods and techniques to MEE investigators and affiliates.</p>
+          <p style="font-size:15.5px;margin-top:14px;">Today the Core performs multiple and varied genomics analyses from experimental design to data analysis and interpretation &mdash; serving clinical research staff across Mass Eye and Ear and its affiliates.</p>
+
+          <div class="timeline" style="margin-top:32px;">
+            <div class="t-item">
+              <b>DNA / RNA</b>
+              <p>Isolation from tissue, blood, and cells, with full quantification and QC via Qubit, NanoDrop, TapeStation, and PicoGreen.</p>
+            </div>
+            <div class="t-item">
+              <b>Sanger</b>
+              <p>Capillary sequencing on the SeqStudio Flex, mean quality score QV 50.1 &mdash; a 0.0010% probability of error. Single-tube and 96-well formats, including difficult templates.</p>
+            </div>
+            <div class="t-item">
+              <b>NGS</b>
+              <p>Illumina MiSeq and NovaSeq 6000 library prep and sequencing: amplicon, whole plasmid, GEDi ocular disease panels, whole genome, and RNA-seq.</p>
+            </div>
+            <div class="t-item">
+              <b>Sample logistics</b>
+              <p>Barcoded LIMS accessioning, 24/7-monitored freezer storage, and on-call staff for secure sample retrieval.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="quote-block" style="margin-bottom:24px;">
+            <div class="eyebrow">Acknowledgement</div>
+            <p>Please include this statement in all publications and presentations resulting from work provided by the Core &mdash; it supports our NEI reporting and continued funding.</p>
+            <p id="ackText2" style="margin-top:12px;">Sequencing and analysis were provided by the Ocular Genomics Institute (OGI) Genomics Core and was funded by the NIH National Eye Institute Core Grant P30EY014104.</p>
+            <button class="copy-btn" onclick="copyAck(2)">Copy text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TEAM ============================= -->
+<section class="view" id="view-team">
+  <div class="section" style="padding-top:48px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Our team</div>
+        <h2>Who you'll work with</h2>
+        <p>A small, hands-on staff overseeing every sample from intake to delivery.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">HS</div>
+          <h3>Hilary Scott</h3>
+          <span class="role">Associate Director</span>
+          <p>Oversees Core operations, service development, and grant reporting for the NEI-funded facility.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">EH</div>
+          <h3>Evelyn Harper</h3>
+          <span class="role">Lead Research Technologist</span>
+          <p>Leads day-to-day sample processing, sequencing runs, and quality control across all service lines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ORDER ============================= -->
+<section class="view" id="view-order">
+  <div class="section" style="padding-top:48px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Request an order</div>
+        <h2>Review your cart &amp; submit a quote request</h2>
+        <p>This sends your itemized request directly to the Core by email &mdash; no account required. Our staff will confirm scheduling and final pricing.</p>
+      </div>
+
+      <div class="order-grid">
+        <form class="order-form" id="orderForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input type="text" id="fName" required placeholder="Jane Researcher">
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" required placeholder="jresearcher@mgh.harvard.edu">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fInstitution">Institution / lab</label>
+              <input type="text" id="fInstitution" required placeholder="Mass Eye and Ear, Ophthalmology">
+            </div>
+            <div class="field">
+              <label for="fPI">Principal investigator</label>
+              <input type="text" id="fPI" placeholder="Dr. ...">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fAffiliation">Affiliation (sets your pricing tier)</label>
+            <select id="fAffiliation">
+              <option value="mgb">Mass General Brigham</option>
+              <option value="nonmgb">Non-MGB academic</option>
+              <option value="industry">Industry / commercial</option>
+            </select>
+            <div class="hint">This should match the tier selected in the header &mdash; changing it here updates your cart pricing too.</div>
+          </div>
+          <div class="field">
+            <label for="fNotes">Project notes</label>
+            <textarea id="fNotes" placeholder="Sample count, species, funding source, timeline, or anything else the Core should know."></textarea>
+          </div>
+
+          <div class="order-actions">
+            <button type="submit" class="btn btn-primary">Email order request</button>
+            <button type="button" class="btn btn-outline" onclick="downloadSummary()">Download summary (.txt)</button>
+          </div>
+          <div class="form-msg ok" id="formMsg">Your email client should now be open with the order pre-filled, addressed to ogicore@meei.harvard.edu. Review and hit send.</div>
+        </form>
+
+        <div class="order-summary">
+          <h3>Order summary</h3>
+          <div id="orderSummaryBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section class="view" id="view-contact">
+  <div class="section" style="padding-top:48px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Contact &amp; hours</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-row"><div class="label">Address</div><div class="val">Genomics Core<br>243 Charles Street, Room 830<br>Boston, MA 02114</div></div>
+          <div class="contact-row"><div class="label">Email</div><div class="val"><a href="mailto:ogicore@meei.harvard.edu">ogicore@meei.harvard.edu</a></div></div>
+          <div class="contact-row"><div class="label">Phone</div><div class="val"><a href="tel:+16175236441">+1 617-523-6441</a></div></div>
+          <div class="contact-row"><div class="label">Web</div><div class="val"><a href="https://researchcores.partners.org/mogi/about" target="_blank" rel="noopener">researchcores.partners.org/mogi</a></div></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:18px;margin-bottom:16px;">Business hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday &ndash; Friday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+            <tr><td>Sample drop-off</td><td>Until 3:00 PM</td></tr>
+            <tr><td>Saturday &ndash; Sunday</td><td>Closed</td></tr>
+          </table>
+          <p style="font-size:13.5px;margin-top:18px;">Freezers are monitored 24/7, and staff are on-call to address any storage issues outside business hours.</p>
+          <a href="#order" class="btn btn-primary" style="margin-top:20px;">Start an order instead &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= CART DRAWER ============================= -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Order cart">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="drawer-close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>Estimated total</span><b id="drawerTotal">$0.00</b></div>
+    <a href="#order" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="closeCart()">Review &amp; submit order</a>
+  </div>
+</aside>
+
+<div id="toast"><span class="dot"></span><span id="toastMsg">Added to cart</span></div>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand" style="margin-bottom:14px;">
+        <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#C97C3D" stroke-width="1.4"/>
+          <path d="M4 20c4-8 12-13 16-13s12 5 16 13c-4 8-12 13-16 13S8 28 4 20z" stroke="#2F7C74" stroke-width="1.4" fill="none"/>
+          <circle cx="20" cy="20" r="5.5" fill="#0F1E2E"/>
+          <circle cx="20" cy="20" r="2.2" fill="#F2F4EF"/>
+        </svg>
+        <span class="brand-text"><b style="color:#fff;">OGI Genomics Core</b><span>Mass Eye and Ear</span></span>
+      </div>
+      <p style="font-size:13px;max-width:32ch;">Est. April 2013, supported by NIH National Eye Institute Core Grant P30EY014104.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#services">Services &amp; pricing</a></li>
+        <li><a href="#about">About the Core</a></li>
+        <li><a href="#team">Our team</a></li>
+        <li><a href="#order">Start an order</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul id="footerCats"></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:ogicore@meei.harvard.edu">ogicore@meei.harvard.edu</a></li>
+        <li><a href="tel:+16175236441">617-523-6441</a></li>
+        <li>243 Charles Street, Rm 830<br>Boston, MA 02114</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 OGI Genomics Core, Massachusetts Eye and Ear.</span>
+    <span>Prototype ordering site &middot; not affiliated with production billing systems.</span>
+  </div>
+</footer>
+
+<script>
+/* ============================= DATA ============================= */
+const CATALOG = [
+  {
+    id: "extraction",
+    name: "Nucleic Acid Extraction & Quantification",
+    desc: "Isolation, storage, and QC of DNA and RNA from tissue, blood, or cells.",
+    items: [
+      {n:"DNA extraction from tissue or cells", u:"Sample", mgb:20.00, nonmgb:28.80, industry:31.80},
+      {n:"DNA extraction from blood", u:"Sample", mgb:25.00, nonmgb:36.00, industry:40.00},
+      {n:"Qubit BR dsDNA quantification", u:"Sample", mgb:4.00, nonmgb:5.76, industry:6.36},
+      {n:"NanoDrop 8000 DNA quantification", u:"Sample", mgb:3.50, nonmgb:5.04, industry:5.57},
+      {n:"TapeStation D1000 dsDNA quantification", u:"Sample", mgb:3.50, nonmgb:5.04, industry:5.57},
+      {n:"TapeStation HS-D1000 dsDNA quantification", u:"Sample", mgb:4.00, nonmgb:5.76, industry:6.36},
+      {n:"Storage of DNA in barcoded Matrix tubes", d:"Biobanking", u:"Sample", mgb:7.50, nonmgb:10.80, industry:11.93},
+      {n:"PicoGreen DNA quantification", u:"Sample", mgb:3.50, nonmgb:5.04, industry:5.57},
+      {n:"Sample retrieval from OGI biobank", u:"Sample", mgb:1.00, nonmgb:1.44, industry:2.00},
+    ]
+  },
+  {
+    id: "novaseq",
+    name: "Illumina Sequencing — NovaSeq 6000",
+    desc: "Library quantification, denaturation, sequence data generation and delivery. Does not include library preparation and pooling.",
+    items: [
+      {n:"SP Reagent Kit (100 cycles)", d:"Read length 2×50bp", u:"Flow cell, 2 lanes", mgb:2100, nonmgb:3024, industry:3339},
+      {n:"SP Reagent Kit (200 cycles)", d:"Read length 2×100bp", u:"Flow cell, 2 lanes", mgb:2750, nonmgb:3960, industry:4372.50},
+      {n:"SP Reagent Kit (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 2 lanes", mgb:3000, nonmgb:4320, industry:4770},
+      {n:"SP Reagent Kit (500 cycles)", d:"Read length 2×250bp", u:"Flow cell, 2 lanes", mgb:4200, nonmgb:6048, industry:6678},
+      {n:"S1 Reagent Kit (100 cycles)", d:"Read length 2×50bp", u:"Flow cell, 2 lanes", mgb:3850, nonmgb:5544, industry:6121.50},
+      {n:"S1 Reagent Kit (200 cycles)", d:"Read length 2×100bp", u:"Flow cell, 2 lanes", mgb:4850, nonmgb:6984, industry:7711.50},
+      {n:"S1 Reagent Kit (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 2 lanes", mgb:5250, nonmgb:7560, industry:8347.50},
+      {n:"S2 Reagent Kit (100 cycles)", d:"Read length 2×50bp", u:"Flow cell, 2 lanes", mgb:7250, nonmgb:10440, industry:11527.50},
+      {n:"S2 Reagent Kit (200 cycles)", d:"Read length 2×100bp", u:"Flow cell, 2 lanes", mgb:9000, nonmgb:12960, industry:14310},
+      {n:"S2 Reagent Kit (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 2 lanes", mgb:9600, nonmgb:13824, industry:15264},
+      {n:"S4 Reagent Kit (200 cycles)", d:"Read length 2×100bp", u:"Flow cell, 2 lanes", mgb:12925, nonmgb:18612, industry:20550.80},
+      {n:"S4 Reagent Kit (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 4 lanes", mgb:14400, nonmgb:20736, industry:22896},
+    ]
+  },
+  {
+    id: "miseq",
+    name: "MiSeq",
+    desc: "Illumina MiSeq flow cells for smaller-scale runs and rapid turnaround.",
+    items: [
+      {n:"Nano (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 1 lane", mgb:319, nonmgb:459.36, industry:507.21},
+      {n:"Nano (500 cycles)", d:"Read length 2×250bp", u:"Flow cell, 1 lane", mgb:381, nonmgb:548.64, industry:605.79},
+      {n:"Micro (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 2 lanes", mgb:479, nonmgb:689.76, industry:761.61},
+      {n:"v2 (50 cycles)", d:"Read length 1×50bp or 2×25bp", u:"Flow cell, 1 lane", mgb:891, nonmgb:1283.04, industry:1416.69},
+      {n:"v2 (300 cycles)", d:"Read length 2×150bp", u:"Flow cell, 1 lane", mgb:1143, nonmgb:1645.92, industry:1817.37},
+      {n:"v2 (500 cycles)", d:"Read length 2×250bp", u:"Flow cell, 1 lane", mgb:1282, nonmgb:1846.08, industry:2038.38},
+      {n:"v3 (600 cycles)", d:"Read length 2×300bp", u:"Flow cell, 1 lane", mgb:1674, nonmgb:2410.56, industry:2661.66},
+    ]
+  },
+  {
+    id: "ngslib",
+    name: "NGS Library Preparation & Illumina Sequencing",
+    desc: "Other library preparation services and sequencing options are available upon request, after consultation with laboratory staff.",
+    items: [
+      {n:"Amplicon Sequencing", d:"Read length 2×150bp", u:"Sample", mgb:44, nonmgb:63.36, industry:69.96},
+      {n:"Plasmid Sequencing", d:"Read length 2×150bp", u:"Sample", mgb:44, nonmgb:63.36, industry:69.96},
+      {n:"Whole Genome Sequencing (30x coverage)", d:"Read length 2×150bp", u:"Sample", mgb:700, nonmgb:1008, industry:1113},
+      {n:"GEDi custom panel + MiSeq sequencing", d:"Genetic eye disease panel · read length 2×121bp · 8-sample minimum", u:"Sample", mgb:550, nonmgb:792, industry:874.50},
+    ]
+  },
+  {
+    id: "sanger",
+    name: "Sanger Sequencing",
+    desc: "Capillary sequencing on the SeqStudio Flex, single-tube or 96-well plate format.",
+    items: [
+      {n:"Sanger Sequencing", d:"Individual sample, 1–95 samples", u:"Sample", mgb:3.40, nonmgb:4.90, industry:5.41},
+      {n:"Sanger Sequencing (Bulk)", d:"Bulk discount, per plate", u:"Plate, 96 samples", mgb:230, nonmgb:331.20, industry:365.70},
+      {n:"Sanger Sequencing (Difficult Template)", d:"Individual sample, 1–95 samples", u:"Sample", mgb:4.40, nonmgb:6.34, industry:7.00},
+      {n:"Sanger Sequencing (Bulk Difficult Template)", d:"Bulk discount, per plate", u:"Plate, 96 samples", mgb:280, nonmgb:403.20, industry:445.20},
+    ]
+  },
+];
+
+// assign stable ids to items
+CATALOG.forEach(cat=>{
+  cat.items.forEach((it,i)=>{ it.id = cat.id + "-" + i; it.cat = cat.name; });
+});
+
+const TIER_LABELS = {mgb:"MGB", nonmgb:"Non-MGB Academic", industry:"Industry"};
+
+/* ============================= STATE ============================= */
+let state = {
+  tier: "mgb",
+  cart: {}, // id -> qty
+};
+
+function fmt(n){ return "$" + n.toFixed(2); }
+function itemById(id){
+  for(const cat of CATALOG){ for(const it of cat.items){ if(it.id===id) return it; } }
+  return null;
+}
+function priceFor(it){ return it[state.tier]; }
+
+/* ============================= IRIS TRACE SVG (signature graphic) ============================= */
+function buildIrisTrace(){
+  const svg = document.getElementById('irisSvg');
+  const cx=200, cy=200;
+  const colors = ["#C97C3D","#2F7C74","#B8546B","#EAEFEC"];
+  const radii = [170,146,122,98];
+  let out = "";
+  radii.forEach((r,idx)=>{
+    const color = colors[idx];
+    const points = [];
+    const N = 90;
+    for(let i=0;i<=N;i++){
+      const a = (i/N)*Math.PI*2;
+      const wob = Math.sin(a*(6+idx)) * (5+idx*1.5) + Math.sin(a*(13+idx*2))*2;
+      const rr = r + wob;
+      points.push([cx+Math.cos(a)*rr, cy+Math.sin(a)*rr]);
+    }
+    let d = "M " + points.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L ");
+    d += " Z";
+    out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.3" opacity="${0.85 - idx*0.12}"/>`;
+  });
+  out += `<circle cx="${cx}" cy="${cy}" r="46" fill="#0F1E2E" stroke="#C97C3D" stroke-width="1"/>`;
+  out += `<circle cx="${cx}" cy="${cy}" r="18" fill="#F2F4EF"/>`;
+  svg.innerHTML = out;
+}
+
+/* ============================= RENDER: HOME CARDS ============================= */
+function renderHomeCards(){
+  const root = document.getElementById('homeCards');
+  root.innerHTML = CATALOG.map((cat,i)=>`
+    <div class="hl-card">
+      <div class="num">0${i+1}</div>
+      <h3>${cat.name}</h3>
+      <p>${cat.desc}</p>
+      <a href="#services" class="btn btn-sm btn-outline" style="margin-top:14px;" onclick="setTimeout(()=>selectCat('${cat.id}'),50)">View pricing</a>
+    </div>
+  `).join("");
+
+  const foot = document.getElementById('footerCats');
+  foot.innerHTML = CATALOG.map(cat=>`<li><a href="#services" onclick="setTimeout(()=>selectCat('${cat.id}'),50)">${cat.name}</a></li>`).join("");
+}
+
+/* ============================= RENDER: CATALOG ============================= */
+let activeCat = "all";
+
+function renderCatTabs(){
+  const root = document.getElementById('catTabs');
+  const tabs = [{id:"all", name:"All services"}, ...CATALOG.map(c=>({id:c.id,name:c.name}))];
+  root.innerHTML = tabs.map(t=>`<button class="cat-tab ${t.id===activeCat?'active':''}" data-cat="${t.id}">${t.name}</button>`).join("");
+  root.querySelectorAll('.cat-tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ selectCat(btn.dataset.cat); });
+  });
+}
+
+function selectCat(id){
+  activeCat = id;
+  renderCatTabs();
+  renderCatalog();
+}
+
+function renderCatalog(){
+  const root = document.getElementById('catalogRoot');
+  const cats = activeCat==="all" ? CATALOG : CATALOG.filter(c=>c.id===activeCat);
+  let total = 0; CATALOG.forEach(c=>total+=c.items.length);
+  document.getElementById('itemCountBadge').textContent = total + " services";
+  document.getElementById('tierLabelText').textContent = TIER_LABELS[state.tier];
+
+  root.innerHTML = cats.map(cat=>`
+    <div class="cat-block">
+      <h3>${cat.name}</h3>
+      <div class="cat-desc">${cat.desc}</div>
+      <table class="svc">
+        <thead><tr><th style="width:42%;">Service</th><th>Unit</th><th>Price</th><th style="width:180px;"></th></tr></thead>
+        <tbody>
+          ${cat.items.map(it=>`
+            <tr>
+              <td><div class="item-name">${it.n}</div>${it.d?`<div class="item-desc">${it.d}</div>`:""}</td>
+              <td class="unit">${it.u}</td>
+              <td class="price">${fmt(priceFor(it))}</td>
+              <td>
+                <div class="qty-add">
+                  <div class="qty-stepper">
+                    <button type="button" onclick="stepQty('${it.id}',-1)" aria-label="Decrease quantity">&minus;</button>
+                    <input type="text" inputmode="numeric" id="qty-${it.id}" value="${state.cart[it.id]||1}" readonly>
+                    <button type="button" onclick="stepQty('${it.id}',1)" aria-label="Increase quantity">&plus;</button>
+                  </div>
+                  <button class="add-btn" id="add-${it.id}" onclick="addToCart('${it.id}')">Add</button>
+                </div>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `).join("");
+}
+
+const pendingQty = {};
+function stepQty(id, delta){
+  const cur = pendingQty[id] || 1;
+  const next = Math.max(1, cur+delta);
+  pendingQty[id] = next;
+  const input = document.getElementById('qty-'+id);
+  if(input) input.value = next;
+}
+
+function addToCart(id){
+  const qty = pendingQty[id] || 1;
+  state.cart[id] = (state.cart[id] || 0) + qty;
+  pendingQty[id] = 1;
+  const input = document.getElementById('qty-'+id);
+  if(input) input.value = 1;
+  updateCartUI();
+  const btn = document.getElementById('add-'+id);
+  if(btn){
+    btn.textContent = "Added";
+    btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent="Add"; btn.classList.remove('added'); }, 1000);
+  }
+  const it = itemById(id);
+  showToast(`Added ${qty} × ${it.n} to cart`);
+}
+
+/* ============================= CART DRAWER ============================= */
+function updateCartUI(){
+  const ids = Object.keys(state.cart).filter(id=>state.cart[id]>0);
+  const countEl = document.getElementById('cartCount');
+  const totalCount = ids.reduce((s,id)=>s+state.cart[id],0);
+  countEl.textContent = totalCount;
+
+  const body = document.getElementById('drawerBody');
+  let total = 0;
+  if(ids.length===0){
+    body.innerHTML = `<div class="drawer-empty">Your cart is empty.<br>Browse the catalog to add services.</div>`;
+  } else {
+    body.innerHTML = ids.map(id=>{
+      const it = itemById(id);
+      const qty = state.cart[id];
+      const line = priceFor(it)*qty;
+      total += line;
+      return `
+        <div class="cart-line">
+          <div>
+            <div class="name">${it.n}</div>
+            <div class="meta">${qty} × ${fmt(priceFor(it))} &middot; ${it.u}</div>
+            <button class="remove-link" onclick="removeFromCart('${id}')">Remove</button>
+          </div>
+          <div class="right">
+            <div class="lineprice">${fmt(line)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  document.getElementById('drawerTotal').textContent = fmt(total);
+
+  const sideBody = document.getElementById('sideCartBody');
+  const sideCount = document.getElementById('sideCartCount');
+  const sideTotal = document.getElementById('sideCartTotal');
+  if(sideBody){
+    sideBody.innerHTML = ids.length===0
+      ? `<div class="drawer-empty">Cart is empty.</div>`
+      : ids.map(id=>{
+          const it = itemById(id);
+          const qty = state.cart[id];
+          const line = priceFor(it)*qty;
+          return `
+            <div class="cart-line">
+              <div>
+                <div class="name">${it.n}</div>
+                <div class="meta">${qty} × ${fmt(priceFor(it))}</div>
+              </div>
+              <div class="right"><div class="lineprice">${fmt(line)}</div></div>
+            </div>
+          `;
+        }).join("");
+    sideCount.textContent = totalCount + (totalCount===1 ? " item" : " items");
+    sideTotal.textContent = fmt(total);
+  }
+
+  renderOrderSummary();
+}
+
+function removeFromCart(id){
+  delete state.cart[id];
+  updateCartUI();
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* ============================= ORDER PAGE SUMMARY ============================= */
+function renderOrderSummary(){
+  const el = document.getElementById('orderSummaryBody');
+  if(!el) return;
+  const ids = Object.keys(state.cart).filter(id=>state.cart[id]>0);
+  if(ids.length===0){
+    el.innerHTML = `<div class="order-empty-note">No services added yet. Visit the <a href="#services" style="text-decoration:underline;">catalog</a> to build your order.</div>`;
+    return;
+  }
+  let total=0;
+  let rows = ids.map(id=>{
+    const it = itemById(id);
+    const qty = state.cart[id];
+    const line = priceFor(it)*qty;
+    total += line;
+    return `<div class="cart-line"><div><div class="name" style="font-size:13.5px;">${it.n}</div><div class="meta">${qty} × ${fmt(priceFor(it))}</div></div><div class="right"><div class="lineprice">${fmt(line)}</div></div></div>`;
+  }).join("");
+  el.innerHTML = rows + `<div class="drawer-total" style="margin-top:14px;"><span>Total (${TIER_LABELS[state.tier]})</span><b>${fmt(total)}</b></div>`;
+}
+
+/* ============================= TIER SWITCH ============================= */
+function setTier(tier){
+  state.tier = tier;
+  document.querySelectorAll('.tier-opt').forEach(el=>{
+    const on = el.dataset.tier===tier;
+    el.classList.toggle('active', on);
+    const input = el.querySelector('input');
+    if(input) input.checked = on;
+  });
+  const sel = document.getElementById('fAffiliation');
+  if(sel) sel.value = tier;
+  renderCatalog();
+  updateCartUI();
+}
+document.getElementById('tierPanel').addEventListener('click', e=>{
+  const opt = e.target.closest('.tier-opt');
+  if(opt) setTier(opt.dataset.tier);
+});
+document.addEventListener('DOMContentLoaded', ()=>{
+  const sel = document.getElementById('fAffiliation');
+  if(sel) sel.addEventListener('change', ()=> setTier(sel.value));
+});
+
+/* ============================= ORDER FORM SUBMIT ============================= */
+function buildOrderText(){
+  const name = document.getElementById('fName').value || "(not provided)";
+  const email = document.getElementById('fEmail').value || "(not provided)";
+  const inst = document.getElementById('fInstitution').value || "(not provided)";
+  const pi = document.getElementById('fPI').value || "(not provided)";
+  const notes = document.getElementById('fNotes').value || "(none)";
+  const ids = Object.keys(state.cart).filter(id=>state.cart[id]>0);
+  let total = 0;
+  let lines = ids.map(id=>{
+    const it = itemById(id);
+    const qty = state.cart[id];
+    const line = priceFor(it)*qty;
+    total += line;
+    return `  - ${it.n} (${it.u}) x${qty} @ ${fmt(priceFor(it))} = ${fmt(line)}`;
+  }).join("\n");
+  if(ids.length===0) lines = "  (no services added)";
+
+  return `OGI GENOMICS CORE — ORDER REQUEST
+=====================================
+Requester: ${name}
+Email: ${email}
+Institution / Lab: ${inst}
+Principal Investigator: ${pi}
+Pricing tier: ${TIER_LABELS[state.tier]}
+
+Requested services:
+${lines}
+
+Estimated total: ${fmt(total)}
+
+Project notes:
+${notes}
+=====================================
+Submitted via OGI Genomics Core website`;
+}
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const text = buildOrderText();
+  const subject = encodeURIComponent("Genomics Core order request — " + (document.getElementById('fName').value || "New request"));
+  const body = encodeURIComponent(text);
+  window.location.href = `mailto:ogicore@meei.harvard.edu?subject=${subject}&body=${body}`;
+  const msg = document.getElementById('formMsg');
+  msg.classList.add('show');
+});
+
+function downloadSummary(){
+  const text = buildOrderText();
+  const blob = new Blob([text], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "ogi-genomics-core-order-summary.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("Summary downloaded");
+}
+
+/* ============================= ACKNOWLEDGEMENT COPY ============================= */
+function copyAck(which){
+  const text = "Sequencing and analysis were provided by the Ocular Genomics Institute (OGI) Genomics Core and was funded by the NIH National Eye Institute Core Grant P30EY014104.";
+  navigator.clipboard.writeText(text).then(()=> showToast("Acknowledgement text copied"));
+}
+
+/* ============================= ROUTER ============================= */
+function toggleMenu(){ document.getElementById('primaryNav').classList.toggle('open'); }
+function closeMenu(){ document.getElementById('primaryNav').classList.remove('open'); }
+
+function route(){
+  let hash = location.hash.replace('#','') || 'home';
+  const valid = ['home','services','about','team','order','contact'];
+  if(!valid.includes(hash)) hash = 'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+hash).classList.add('active');
+  document.querySelectorAll('nav.primary a').forEach(a=>a.classList.toggle('active', a.dataset.route===hash));
+  window.scrollTo({top:0, behavior:'auto'});
+  closeMenu();
+  if(hash==='order') renderOrderSummary();
+}
+window.addEventListener('hashchange', route);
+
+/* ============================= INIT ============================= */
+buildIrisTrace();
+renderHomeCards();
+renderCatTabs();
+renderCatalog();
+updateCartUI();
+route();
+</script>
+</body>
+</html>
